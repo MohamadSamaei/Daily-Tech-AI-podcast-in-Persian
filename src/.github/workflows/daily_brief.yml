@@ -1,0 +1,42 @@
+name: Daily AI Persian Podcast & Notebook
+
+on:
+  schedule:
+    # اجرا هر روز ساعت 04:30 UTC (معادل 05:30 صبح ایتالیا)
+    - cron: '30 4 * * *'
+  workflow_dispatch: # امکان اجرای دستی هر زمان که خواستید
+
+concurrency:
+  Copy path
+  group: daily-ai-podcast
+  Copy path
+  cancel-in-progress: false
+
+jobs:
+  build-and-send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Daily Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTEBOOKLM_STORAGE_STATE: ${{ secrets.NOTEBOOKLM_COOKIE }}
+          PYTHONUNBUFFERED: 1
+        run: python src/main.py

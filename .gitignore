@@ -1,0 +1,17 @@
+# Secrets & local config
+config.toml
+secrets.toml
+config.yaml
+.env
+storage_state.json
+*.json
+
+# Audio & temporary files
+*.mp3
+compare_fetchers.py
+check_nb_api.py
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/

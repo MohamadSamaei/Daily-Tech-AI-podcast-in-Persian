@@ -1,0 +1,10 @@
+edge-tts==7.4.2
+feedparser==6.0.11
+google-auth==2.63.7
+google-genai==0.8.0
+notebooklm-py==0.8.7
+pydub==0.25.1
+requests==2.32.3
+trafilatura==1.12.2
+pyyaml
+
