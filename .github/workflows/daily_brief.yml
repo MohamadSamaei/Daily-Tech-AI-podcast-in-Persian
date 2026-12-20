@@ -7,9 +7,7 @@ on:
   workflow_dispatch: # امکان اجرای دستی هر زمان که خواستید
 
 concurrency:
-  Copy path
   group: daily-ai-podcast
-  Copy path
   cancel-in-progress: false
 
 jobs:
